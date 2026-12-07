@@ -1,4 +1,4 @@
-export const SITE_URL = "https://streambim-widgets.viktor-osterdahl.workers.dev";
+export const SITE_URL = "https://streambim-widgets.pages.dev";
 
 export function absoluteUrl(pathname: string): string {
   const path = pathname.startsWith("/") ? pathname : `/${pathname}`;

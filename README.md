@@ -1,6 +1,6 @@
 # StreamBIM Widget Hub
 
-Live site: https://streambim-widgets.viktor-osterdahl.workers.dev/
+Live site: https://streambim-widgets.pages.dev/
 
 Public catalog of GitHub repositories that mention StreamBIM. The page does not call the GitHub API. `scripts/fetch-catalog.mjs` writes `public/catalog.json` at build time. A repository with the topic `streambim-widget` is listed as a widget.
 
@@ -16,14 +16,14 @@ npm run dev
 
 The published site is the domain root. Do not set `NEXT_PUBLIC_BASE_PATH`.
 
-## Cloudflare
+## Cloudflare Pages
 
-The Git build deploys static files from `out` with `wrangler.toml`.
+Create a Pages project, not a Worker. The Worker form deploys to `streambim-widgets.viktor-osterdahl.workers.dev`.
 
 - Project name: `streambim-widgets`
+- Framework preset: None
 - Build command: `npm run fetch-catalog && npm run build`
-- Deploy command: `npx wrangler deploy`
-- Preview command: `npx wrangler versions upload`
+- Build output directory: `out`
 - Node.js: 20
 
 Leave `NEXT_PUBLIC_BASE_PATH` unset. `public/_headers` is copied into `out` and sets security and cache headers.
