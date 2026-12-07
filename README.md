@@ -1,6 +1,6 @@
 # StreamBIM Widget Hub
 
-Live site: https://streambim-widgets.pages.dev/
+Live site: https://streambim-widgets.viktor-osterdahl.workers.dev/
 
 Public catalog of GitHub repositories that mention StreamBIM. The page does not call the GitHub API. `scripts/fetch-catalog.mjs` writes `public/catalog.json` at build time. A repository with the topic `streambim-widget` is listed as a widget.
 
@@ -16,13 +16,14 @@ npm run dev
 
 The published site is the domain root. Do not set `NEXT_PUBLIC_BASE_PATH`.
 
-## Cloudflare Pages
+## Cloudflare
 
-Connect [BIMViktor/streambim-widget-hub](https://github.com/BIMViktor/streambim-widget-hub). Use the None preset, not the Next.js preset. This app is a static export.
+The Git build deploys static files from `out` with `wrangler.toml`.
 
-- Node.js: 20
+- Project name: `streambim-widgets`
 - Build command: `npm run fetch-catalog && npm run build`
-- Build output directory: `out`
-- Environment variable: `GITHUB_TOKEN` (a token with public repository read access). Leave `NEXT_PUBLIC_BASE_PATH` unset.
+- Deploy command: `npx wrangler deploy`
+- Preview command: `npx wrangler versions upload`
+- Node.js: 20
 
-`public/_headers` is copied into `out` and sets security and cache headers. There is no `CNAME` file.
+Leave `NEXT_PUBLIC_BASE_PATH` unset. `public/_headers` is copied into `out` and sets security and cache headers.
