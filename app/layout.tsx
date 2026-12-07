@@ -18,14 +18,16 @@ export const metadata: Metadata = {
     default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
   },
-  description: "Public StreamBIM widgets and tools from GitHub.",
+  description:
+    "Open-source JavaScript widgets for the StreamBIM API. Read the source, fork a repository, and follow the API and safety guides.",
   applicationName: SITE_NAME,
   openGraph: {
     siteName: SITE_NAME,
     type: "website",
     url: "/",
     title: SITE_NAME,
-    description: "Public StreamBIM widgets and tools from GitHub.",
+    description:
+      "Open-source JavaScript widgets for the StreamBIM API. Read the source, fork a repository, and follow the API and safety guides.",
   },
   twitter: { card: "summary_large_image" },
 };
