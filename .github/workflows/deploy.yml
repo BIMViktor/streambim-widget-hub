@@ -4,12 +4,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: read
   pages: write
   id-token: write
-  actions: read
 
 concurrency:
   group: pages
@@ -25,27 +26,18 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 20
           cache: npm
 
       - name: Install
         run: npm ci
 
-      - name: Resolve base path
-        id: base
-        shell: bash
-        run: |
-          owner="${{ github.repository_owner }}"
-          repo="${{ github.event.repository.name }}"
-          if [ "$repo" = "$owner.github.io" ]; then
-            echo "path=" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=/$repo" >> "$GITHUB_OUTPUT"
-          fi
+      - name: Fetch catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-catalog.mjs
 
       - name: Build
-        env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
         run: npm run build
 
       - name: Upload artifact

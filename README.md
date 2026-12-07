@@ -1,18 +1,25 @@
 # StreamBIM Widget Hub
 
-Live site: https://bimviktor.github.io/streambim-widget-hub/
+Live site: https://streambim-widgets.js.org
 
-Static catalog of public GitHub repositories related to StreamBIM. The page searches GitHub for `streambim`, plus the topics `streambim-widget` and `streambim`. Widgets are repos whose name or description is a widget; libraries and other tools are listed separately.
-
-Results are cached in `localStorage` for 15 minutes. If the unauthenticated rate limit (60 requests/hour/IP) or the network fails, the page falls back to `data/fallback-repos.json`, a snapshot of real public StreamBIM repositories from 7 Dec 2026.
+Public catalog of GitHub repositories tagged `streambim-widget`. The page does not call the GitHub API. `scripts/fetch-catalog.mjs` writes `public/catalog.json` during the GitHub Actions build.
 
 ## Local
 
 ```bash
 npm install
+npm run fetch-catalog
 npm run dev
 ```
 
+`npm run build` uses the `public/catalog.json` already in the tree. Set `GITHUB_TOKEN` before `npm run fetch-catalog` so the script can page past the unauthenticated limit.
+
+A github.io fallback build is `NEXT_PUBLIC_BASE_PATH=/streambim-widget-hub npm run build`. The default build uses the domain root. The workflow does not set `NEXT_PUBLIC_BASE_PATH`.
+
 ## GitHub Pages
 
-`.github/workflows/deploy.yml` builds this repository and deploys `out` with GitHub Actions. Pages source is GitHub Actions. The site is served from `/streambim-widget-hub`.
+The public repository [BIMViktor/streambim-widget-hub](https://github.com/BIMViktor/streambim-widget-hub) deploys this app. Its workflow fetches the catalog, builds a static export, and deploys `out` with GitHub Actions. It runs on push to `main`, on `workflow_dispatch`, and every 30 minutes.
+
+`public/CNAME` contains `streambim-widgets.js.org`. Workflow deploys ignore that file for the Pages hostname: set the custom domain in the repository under Settings, Pages, and turn on Enforce HTTPS. js.org also has to point the name at the Pages host before the certificate can be issued.
+
+Project pages under `/streambim-widget-hub` are only produced when `NEXT_PUBLIC_BASE_PATH` is set for that build.

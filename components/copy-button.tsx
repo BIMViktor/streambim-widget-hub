@@ -1,18 +1,32 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
-import { copyText } from "@/lib/clipboard";
+
+async function copyText(value: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = value;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  }
+}
 
 export function CopyButton({
   text,
   label,
-  copiedLabel = "Copied",
-  className,
+  className = "btn primary",
 }: {
   text: string;
   label: string;
-  copiedLabel?: string;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -21,17 +35,16 @@ export function CopyButton({
     <button
       type="button"
       className={className}
-      onClick={async (event) => {
-        event.stopPropagation();
-        event.preventDefault();
-        const ok = await copyText(text);
-        if (!ok) return;
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1600);
+      aria-live="polite"
+      onClick={() => {
+        void copyText(text).then((ok) => {
+          if (!ok) return;
+          setCopied(true);
+          window.setTimeout(() => setCopied(false), 1500);
+        });
       }}
     >
-      {copied ? <Check size={12} strokeWidth={2} /> : <Copy size={12} strokeWidth={1.75} />}
-      {copied ? copiedLabel : label}
+      {copied ? "Copied" : label}
     </button>
   );
 }

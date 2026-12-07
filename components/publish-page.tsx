@@ -1,25 +1,28 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { CopyButton } from "@/components/copy-button";
+import { ExternalLink } from "@/lib/links";
 import { githubNewUrl, readmeTemplate, widgetRepoName } from "@/lib/publish";
+import { WIDGET_API_URL } from "@/lib/site";
 
 const steps = [
   {
-    title: "Make the repo public",
-    body: "No forks. GitHub search only lists original repositories that are public.",
+    title: "Public repository, no forks",
+    body: "GitHub search only lists original repositories that are public.",
   },
   {
-    title: "Add topics",
-    body: "streambim-widget is required. Add streambim, and ifc, bcf, or ids when they fit.",
+    title: "Add the topic streambim-widget",
+    body: "Optional topics: streambim, ifc, bcf, ids.",
   },
   {
-    title: "Write one sentence and pick a license",
-    body: "The description is the text on the card. MIT is enough for most widgets.",
+    title: "One-sentence description and a license",
+    body: "The description is the line on the card. MIT is enough for most widgets.",
   },
   {
-    title: "Set Website when you have a demo",
-    body: "GitHub Pages or Vercel. The card then shows Copy URL.",
+    title: "Set Website to a live demo",
+    body: "GitHub Pages or Vercel. The card then offers Copy URL.",
   },
 ];
 
@@ -27,89 +30,69 @@ export function PublishPage() {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const repoName = widgetRepoName(name);
-  const readme = readmeTemplate(name.trim() || "Name");
+  const readme = readmeTemplate(name.trim() || "Widget name");
 
   return (
-    <div className="grid items-start gap-10 lg:grid-cols-[1fr_1fr]">
+    <div className="stack split">
       <section>
-        <h1 className="text-2xl font-semibold tracking-tight">Publish</h1>
-        <p className="mt-1 max-w-md text-sm leading-6 text-neutral-500">
-          The code stays on GitHub. Once the topic is set, the repo shows up here within about ten minutes.
-        </p>
-        <ol className="mt-8 space-y-5">
+        <h1>Publish</h1>
+        <p className="lead">Tag a public repository and it shows up here on the next refresh.</p>
+        <ol className="steps-list">
           {steps.map((step, index) => (
-            <li key={step.title} className="flex gap-4">
-              <span className="w-6 shrink-0 font-mono text-[11px] text-neutral-400">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <li key={step.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
               <div>
-                <p className="text-sm font-medium">{step.title}</p>
-                <p className="mt-0.5 text-sm text-neutral-500">{step.body}</p>
+                <strong>{step.title}</strong>
+                <p>{step.body}</p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="mt-8 text-sm text-neutral-500">
-          Start from{" "}
-          <a
-            href="https://github.com/streambim/streambim-widget-api"
-            className="text-neutral-900 underline underline-offset-2"
-            target="_blank"
-            rel="noreferrer"
-          >
-            streambim-widget-api
-          </a>{" "}
-          if you have not wired a widget before.
+        <p className="callout">Use a descriptive repository name, for example streambim-widget-room-schedule.</p>
+        <p className="callout">A widget must be allowlisted by StreamBIM Support before it works in a project.</p>
+        <p className="lead">
+          Start from <ExternalLink href={WIDGET_API_URL}>streambim-widget-api</ExternalLink>. Read the{" "}
+          <Link href="/safety">safety guide</Link> before the repository is public.
         </p>
       </section>
 
-      <div className="space-y-4">
+      <div className="stack">
         <form
-          className="rounded-lg border border-[#E5E7EB] bg-white p-5"
+          className="panel"
           onSubmit={(event) => {
             event.preventDefault();
             if (!repoName) return;
             window.open(githubNewUrl(repoName, description), "_blank", "noopener,noreferrer");
           }}
         >
-          <h2 className="text-sm font-medium">New repo</h2>
-          <label className="mt-4 block text-xs text-neutral-500">
+          <h2>New repo</h2>
+          <label className="field">
             Name
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="IFC shortcut"
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#E5E7EB] px-3 text-sm text-neutral-900 outline-none focus:border-neutral-400"
+              placeholder="Room schedule"
             />
           </label>
-          {repoName && <p className="mt-1.5 font-mono text-[11px] text-neutral-400">{repoName}</p>}
-          <label className="mt-3 block text-xs text-neutral-500">
+          {repoName ? <p className="slug">{repoName}</p> : null}
+          <label className="field">
             Description
             <input
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="One sentence about what the widget does."
-              className="mt-1.5 h-10 w-full rounded-lg border border-[#E5E7EB] px-3 text-sm text-neutral-900 outline-none focus:border-neutral-400"
             />
           </label>
-          <button
-            type="submit"
-            disabled={!repoName}
-            className="mt-4 rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-40"
-          >
+          <button type="submit" className="btn primary" disabled={!repoName}>
             Open on GitHub
           </button>
         </form>
 
-        <section className="rounded-lg border border-[#E5E7EB] bg-white p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-medium">README draft</h2>
-            <CopyButton text={readme} label="Copy" className="inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-neutral-900" />
-          </div>
-          <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-md border border-[#E5E7EB] bg-[#FAFAFA] p-3 font-mono text-[11px] leading-5 text-neutral-700">
-            {readme}
-          </pre>
-        </section>
+        <details className="panel readme">
+          <summary>README template</summary>
+          <CopyButton text={readme} label="Copy" className="btn quiet" />
+          <pre>{readme}</pre>
+        </details>
       </div>
     </div>
   );

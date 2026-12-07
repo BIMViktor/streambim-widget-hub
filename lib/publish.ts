@@ -4,7 +4,7 @@ export function toRepoName(input: string): string {
     .replace(/[^a-z0-9._]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .replace(/-{2,}/g, "-")
-    .slice(0, 100);
+    .slice(0, 80);
 }
 
 export function githubNewUrl(name: string, description: string): string {
@@ -16,13 +16,13 @@ export function githubNewUrl(name: string, description: string): string {
 }
 
 export function widgetRepoName(input: string): string {
-  const slug = toRepoName(input.replace(/^streambim-/, "").replace(/-widget$/, ""));
+  const slug = toRepoName(input.replace(/^streambim-widget-/, "").replace(/^streambim-/, "").replace(/-widget$/, ""));
   if (!slug) return "";
-  return `streambim-${slug}-widget`;
+  return `streambim-widget-${slug}`;
 }
 
 export function readmeTemplate(name: string): string {
-  const title = name.trim() || "<Name>";
+  const title = name.trim() || "Widget name";
   return `# ${title}
 
 One sentence about what the widget does.
@@ -34,7 +34,8 @@ npm run dev
 \`\`\`
 
 ## In StreamBIM
-Host the files and add the URL under the project's widgets. The URL has to be allowlisted.
+Host the files and set the repository Website field to that https URL.
+StreamBIM Support has to allowlist it before it works in a project.
 
 ## License
 MIT
