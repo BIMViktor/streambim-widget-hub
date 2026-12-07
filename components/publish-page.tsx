@@ -22,7 +22,7 @@ const steps = [
   },
   {
     title: "Set Website to a live demo",
-    body: "GitHub Pages or Vercel. The card then offers Copy URL.",
+    body: "GitHub Pages or Vercel. The card then offers Copy Widget URL.",
   },
 ];
 

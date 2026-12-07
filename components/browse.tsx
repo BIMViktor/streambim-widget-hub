@@ -14,12 +14,14 @@ type SortKey = "stars" | "updated" | "name";
 type Filters = {
   q: string;
   type: TypeFilter;
+  url: boolean;
   sort: SortKey;
 };
 
 const DEFAULT_FILTERS: Filters = {
   q: "",
   type: "all",
+  url: false,
   sort: "stars",
 };
 
@@ -29,6 +31,7 @@ function readFilters(params: URLSearchParams): Filters {
   return {
     q: params.get("q") ?? "",
     type: type === "widget" || type === "tool" ? type : "all",
+    url: params.get("url") === "1",
     sort: sort === "updated" || sort === "name" ? sort : "stars",
   };
 }
@@ -37,6 +40,7 @@ function writeFilters(filters: Filters) {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   if (filters.type !== "all") params.set("type", filters.type);
+  if (filters.url) params.set("url", "1");
   if (filters.sort !== "stars") params.set("sort", filters.sort);
   const query = params.toString();
   const next = query ? `${window.location.pathname}?${query}` : window.location.pathname;
@@ -44,6 +48,7 @@ function writeFilters(filters: Filters) {
 }
 
 function matches(item: CatalogItem, filters: Filters): boolean {
+  if (filters.url && !item.homepage) return false;
   if (filters.type !== "all" && item.type !== filters.type) return false;
   const query = filters.q.trim().toLowerCase();
   if (!query) return true;
@@ -113,13 +118,13 @@ export function Browse() {
   }, [items, filters]);
 
   const counts = useMemo(() => {
-    const list = items ?? [];
+    const list = (items ?? []).filter((item) => (filters.url ? Boolean(item.homepage) : true));
     return {
       all: list.length,
       widget: list.filter((item) => item.type === "widget").length,
       tool: list.filter((item) => item.type === "tool").length,
     };
-  }, [items]);
+  }, [items, filters.url]);
 
   const updated = relativeTime(generatedAt);
 
@@ -144,6 +149,7 @@ export function Browse() {
           aria-label="Search widgets"
           type="search"
         />
+        <div className="toolbar">
         <div className="pills" role="tablist" aria-label="Type">
           {(
             [
@@ -164,6 +170,14 @@ export function Browse() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          className="chip"
+          aria-pressed={filters.url}
+          onClick={() => update({ ...filters, url: !filters.url })}
+        >
+          Has Widget URL
+        </button>
         <label className="sort">
           <span className="sr-only">Sort</span>
           <select
@@ -180,6 +194,7 @@ export function Browse() {
             <option value="name">Name</option>
           </select>
         </label>
+        </div>
       </div>
       <p className="count">{items ? `${visible.length} ${visible.length === 1 ? "result" : "results"}` : "\u00a0"}</p>
 
@@ -215,16 +230,24 @@ export function Browse() {
         </div>
       )}
 
-      <details className="install">
-        <summary>How to install</summary>
-        <ol className="steps">
-          <li>Copy the Widget URL.</li>
+      <section className="install" aria-label="How to install">
+        <p className="install-label">How to install</p>
+        <ol>
           <li>
-            Send it to <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a>. They allowlist it and enable it for
-            your project.
+            <span className="step-no">1</span>
+            <span>Copy Widget URL</span>
+          </li>
+          <li className="install-arrow" aria-hidden="true">
+            →
+          </li>
+          <li>
+            <span className="step-no">2</span>
+            <span>
+              Send to <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a> for allowlisting
+            </span>
           </li>
         </ol>
-      </details>
+      </section>
 
       {updated ? <p className="updated">Updated {updated}</p> : null}
     </div>
