@@ -1,7 +1,11 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const QUERY = "streambim fork:false archived:false";
+const QUERIES = [
+  "streambim fork:false archived:false",
+  "topic:streambim-widget fork:false archived:false",
+];
+const SKIP = new Set(["bimviktor/streambim-widget-hub"]);
 const OUT = path.join(process.cwd(), "public", "catalog.json");
 const OFFICIAL = "streambim";
 const CONTROL = /[\u0000-\u001F\u007F]/g;
@@ -47,9 +51,17 @@ async function readPrevious() {
   }
 }
 
-async function searchPage(page, token) {
+function branchName(value) {
+  const name = text(value, 250);
+  if (!name || name.includes("..") || name.startsWith("/") || name.endsWith("/") || !/^[A-Za-z0-9._/-]+$/.test(name)) {
+    return "main";
+  }
+  return name;
+}
+
+async function searchPage(query, page, token) {
   const url = new URL("https://api.github.com/search/repositories");
-  url.searchParams.set("q", QUERY);
+  url.searchParams.set("q", query);
   url.searchParams.set("sort", "updated");
   url.searchParams.set("order", "desc");
   url.searchParams.set("per_page", "100");
@@ -97,6 +109,7 @@ function toItem(repo) {
   const fullName = text(repo.full_name, 140);
   const url = httpsUrl(repo.html_url);
   if (!name || !owner || !fullName || !url || new URL(url).hostname !== "github.com") return null;
+  if (SKIP.has(fullName.toLowerCase())) return null;
   const description = text(repo.description ?? "", 280);
   const license = repo.license?.spdx_id;
   const pushed = Date.parse(repo.pushed_at);
@@ -108,6 +121,7 @@ function toItem(repo) {
     description,
     homepage: httpsUrl(repo.homepage),
     url,
+    defaultBranch: branchName(repo.default_branch),
     topics,
     stars: Number.isFinite(repo.stargazers_count) ? Math.max(0, Math.round(repo.stargazers_count)) : 0,
     pushedAt: Number.isNaN(pushed) ? "" : new Date(pushed).toISOString(),
@@ -122,20 +136,22 @@ if (!token) console.warn("GITHUB_TOKEN is not set. Using the unauthenticated sea
 
 const items = [];
 const seen = new Set();
-let total = Number.POSITIVE_INFINITY;
 
-for (let page = 1; page <= 10 && items.length < total; page += 1) {
-  const data = await searchPage(page, token);
-  total = Number(data.total_count) || 0;
-  const batch = Array.isArray(data.items) ? data.items : [];
-  if (batch.length === 0) break;
-  for (const repo of batch) {
-    const item = toItem(repo);
-    if (!item || seen.has(item.id)) continue;
-    seen.add(item.id);
-    items.push(item);
+for (const query of QUERIES) {
+  let total = Number.POSITIVE_INFINITY;
+  for (let page = 1; page <= 10 && items.length < total; page += 1) {
+    const data = await searchPage(query, page, token);
+    total = Number(data.total_count) || 0;
+    const batch = Array.isArray(data.items) ? data.items : [];
+    if (batch.length === 0) break;
+    for (const repo of batch) {
+      const item = toItem(repo);
+      if (!item || seen.has(item.id)) continue;
+      seen.add(item.id);
+      items.push(item);
+    }
+    if (batch.length < 100) break;
   }
-  if (batch.length < 100) break;
 }
 
 const previous = await readPrevious();

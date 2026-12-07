@@ -8,6 +8,7 @@ export type CatalogItem = {
   description: string;
   homepage: string | null;
   url: string;
+  defaultBranch: string;
   topics: string[];
   stars: number;
   pushedAt: string;

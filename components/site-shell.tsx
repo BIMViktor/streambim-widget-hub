@@ -39,7 +39,7 @@ export function SiteShell({
       </main>
       <footer className="footer">
         <div className="wrap">
-          <p>{DISCLAIMER}</p>
+          <p>{DISCLAIMER} Widgets are not reviewed. Check the code before use.</p>
           <nav aria-label="About">
             <Link href="/safety">Safety guide</Link>
             <a href={GITHUB_TOPIC_URL} target="_blank" rel="noopener noreferrer nofollow">

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { WidgetCard } from "@/components/widget-card";
 import { loadCatalog } from "@/lib/catalog";
 import { relativeTime } from "@/lib/relative-time";
-import { DISCLAIMER, SUPPORT_EMAIL } from "@/lib/site";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import type { CatalogItem, RepoType } from "@/lib/types";
 
 type TypeFilter = "all" | RepoType;
@@ -26,7 +26,7 @@ const DEFAULT_FILTERS: Filters = {
   q: "",
   type: "all",
   demo: false,
-  described: true,
+  described: false,
   source: "all",
   incomplete: false,
   sort: "updated",
@@ -39,7 +39,7 @@ function readFilters(params: URLSearchParams): Filters {
     q: params.get("q") ?? "",
     type: type === "widget" || type === "tool" ? type : "all",
     demo: params.get("demo") === "1",
-    described: params.get("described") !== "0",
+    described: params.get("described") === "1",
     source: source === "official" || source === "community" ? source : "all",
     incomplete: params.get("incomplete") === "1",
     sort: params.get("sort") === "name" ? "name" : "updated",
@@ -51,7 +51,7 @@ function writeFilters(filters: Filters) {
   if (filters.q) params.set("q", filters.q);
   if (filters.type !== "all") params.set("type", filters.type);
   if (filters.demo) params.set("demo", "1");
-  if (!filters.described) params.set("described", "0");
+  if (filters.described) params.set("described", "1");
   if (filters.source !== "all") params.set("source", filters.source);
   if (filters.incomplete) params.set("incomplete", "1");
   if (filters.sort === "name") params.set("sort", "name");
@@ -146,20 +146,8 @@ export function Browse() {
 
   return (
     <div>
-      <h1>Browse</h1>
-      <p className="lead">Public StreamBIM widgets and tools from GitHub.</p>
-      <p className="disclaimer">{DISCLAIMER}</p>
-
-      <details className="install">
-        <summary>How to install</summary>
-        <ol className="steps">
-          <li>Copy the Widget URL.</li>
-          <li>
-            Send it to <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a>. They allowlist it and enable it for
-            your project.
-          </li>
-        </ol>
-      </details>
+      <h1>Widgets</h1>
+      <p className="lead">Download a public StreamBIM widget, or copy its URL and ask support to allowlist it.</p>
 
       <div className="controls">
         <input
@@ -278,6 +266,17 @@ export function Browse() {
           ))}
         </div>
       )}
+
+      <details className="install">
+        <summary>How to install</summary>
+        <ol className="steps">
+          <li>Copy the Widget URL.</li>
+          <li>
+            Send it to <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a>. They allowlist it and enable it for
+            your project.
+          </li>
+        </ol>
+      </details>
 
       {updated ? <p className="updated">Updated {updated}</p> : null}
     </div>

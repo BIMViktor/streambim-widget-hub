@@ -27,3 +27,5 @@ Create a Pages project, not a Worker. The Worker form deploys to `streambim-widg
 - Node.js: 20
 
 Leave `NEXT_PUBLIC_BASE_PATH` unset. `public/_headers` is copied into `out` and sets security and cache headers.
+
+A scheduled GitHub Action refreshes `public/catalog.json` every 30 minutes when the list changes, and that push rebuilds the site. A repository shows up when its name, description, or README mentions StreamBIM, or when it has the topic `streambim-widget`.

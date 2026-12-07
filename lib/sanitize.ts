@@ -35,6 +35,8 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
   const url = httpsUrl(raw.url);
   if (!name || !owner || !fullName || !url) return null;
   if (new URL(url).hostname !== "github.com") return null;
+  const branch = cleanText(raw.defaultBranch, 250);
+  const defaultBranch = branch && !branch.includes("..") && /^[A-Za-z0-9._/-]+$/.test(branch) ? branch : "main";
 
   const topics = Array.isArray(raw.topics)
     ? raw.topics.map((topic) => cleanText(topic, 32).toLowerCase()).filter(Boolean).slice(0, 12)
@@ -51,6 +53,7 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
     description: cleanText(raw.description, 280),
     homepage: httpsUrl(raw.homepage),
     url,
+    defaultBranch,
     topics,
     stars,
     pushedAt: Number.isNaN(generated) ? "" : new Date(generated).toISOString(),

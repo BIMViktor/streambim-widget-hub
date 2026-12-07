@@ -4,30 +4,29 @@
 
 :root {
   color-scheme: light;
-  --bg: #fafafa;
+  --bg: #f6f7f2;
   --surface: #ffffff;
-  --border: #e5e7eb;
-  --text: #111827;
-  --text-muted: #4b5563;
-  /* replace with StreamBIM brand color */
-  --accent: #2563eb;
-  --accent-contrast: #ffffff;
+  --border: #e2e4dc;
+  --text: #0a122e;
+  --text-muted: #3d4663;
+  --accent: #d2e202;
+  --accent-contrast: #0a122e;
   --radius: 12px;
-  --shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --shadow: 0 1px 2px rgba(10, 18, 46, 0.06);
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #0c0d10;
-    --surface: #15171c;
-    --border: #2a2e37;
-    --text: #f4f4f5;
-    --text-muted: #c4c4cc;
-    --accent: #60a5fa;
-    --accent-contrast: #0c0d10;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --bg: #0a122e;
+    --surface: #121a36;
+    --border: #2a3458;
+    --text: #f6f7f2;
+    --text-muted: #c5c9b8;
+    --accent: #d2e202;
+    --accent-contrast: #0a122e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
 }
 
@@ -47,13 +46,13 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
 ::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
 
-a { color: var(--accent); text-underline-offset: 3px; }
+a { color: var(--text); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 
 button, input, select { font: inherit; color: inherit; }
@@ -280,13 +279,16 @@ h1 {
   color: var(--accent-contrast);
 }
 .btn.primary:hover { filter: brightness(1.05); }
-.btn.quiet, .text-link {
+.btn.quiet, .text-link, button.text-link {
+  display: inline;
   background: transparent;
-  border-color: transparent;
+  border: 0;
   color: var(--text-muted);
   font-weight: 400;
-  padding-inline: 0;
-  text-decoration: none;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
