@@ -2,7 +2,7 @@
 
 Live site: https://streambim-widgets.js.org
 
-Public catalog of GitHub repositories tagged `streambim-widget`. The page does not call the GitHub API. `scripts/fetch-catalog.mjs` writes `public/catalog.json` during the GitHub Actions build.
+Public catalog of GitHub repositories that mention StreamBIM. The page does not call the GitHub API. `scripts/fetch-catalog.mjs` writes `public/catalog.json` during the GitHub Actions build. A repository with the topic `streambim-widget` is listed as a widget.
 
 ## Local
 

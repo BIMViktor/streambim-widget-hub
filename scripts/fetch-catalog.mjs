@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const QUERY = "topic:streambim-widget is:public fork:false archived:false";
+const QUERY = "streambim fork:false archived:false";
 const OUT = path.join(process.cwd(), "public", "catalog.json");
 const OFFICIAL = "streambim";
 const CONTROL = /[\u0000-\u001F\u007F]/g;
@@ -92,7 +92,6 @@ function toItem(repo) {
   const topics = Array.isArray(repo.topics)
     ? repo.topics.map((topic) => text(topic, 32).toLowerCase()).filter(Boolean).slice(0, 12)
     : [];
-  if (!topics.includes("streambim-widget")) return null;
   const name = text(repo.name, 80);
   const owner = text(repo.owner?.login, 39);
   const fullName = text(repo.full_name, 140);
