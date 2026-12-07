@@ -21,8 +21,8 @@ const steps = [
     body: "The description is the line on the card. MIT is enough for most widgets.",
   },
   {
-    title: "Set Website to a live demo",
-    body: "GitHub Pages or Vercel. The card then offers Copy Widget URL.",
+    title: "Host the widget yourself",
+    body: "GitHub Pages or Vercel. Ask StreamBIM Support to allowlist that URL for the project.",
   },
 ];
 

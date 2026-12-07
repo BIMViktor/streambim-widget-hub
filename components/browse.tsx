@@ -14,14 +14,12 @@ type SortKey = "stars" | "updated" | "name";
 type Filters = {
   q: string;
   type: TypeFilter;
-  url: boolean;
   sort: SortKey;
 };
 
 const DEFAULT_FILTERS: Filters = {
   q: "",
   type: "all",
-  url: false,
   sort: "stars",
 };
 
@@ -31,7 +29,6 @@ function readFilters(params: URLSearchParams): Filters {
   return {
     q: params.get("q") ?? "",
     type: type === "widget" || type === "tool" ? type : "all",
-    url: params.get("url") === "1",
     sort: sort === "updated" || sort === "name" ? sort : "stars",
   };
 }
@@ -40,7 +37,6 @@ function writeFilters(filters: Filters) {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
   if (filters.type !== "all") params.set("type", filters.type);
-  if (filters.url) params.set("url", "1");
   if (filters.sort !== "stars") params.set("sort", filters.sort);
   const query = params.toString();
   const next = query ? `${window.location.pathname}?${query}` : window.location.pathname;
@@ -48,7 +44,6 @@ function writeFilters(filters: Filters) {
 }
 
 function matches(item: CatalogItem, filters: Filters): boolean {
-  if (filters.url && !item.homepage) return false;
   if (filters.type !== "all" && item.type !== filters.type) return false;
   const query = filters.q.trim().toLowerCase();
   if (!query) return true;
@@ -118,25 +113,27 @@ export function Browse() {
   }, [items, filters]);
 
   const counts = useMemo(() => {
-    const list = (items ?? []).filter((item) => (filters.url ? Boolean(item.homepage) : true));
+    const list = items ?? [];
     return {
       all: list.length,
       widget: list.filter((item) => item.type === "widget").length,
       tool: list.filter((item) => item.type === "tool").length,
     };
-  }, [items, filters.url]);
+  }, [items]);
 
   const updated = relativeTime(generatedAt);
 
   return (
     <div>
-      <div className="intro">
-        <p className="kicker">Open source · powered by GitHub</p>
-        <h1>Widgets for StreamBIM, built by the community.</h1>
-        <p className="lead">
-          Every widget lives in its own GitHub repo. Download the code, or <Link href="/publish">publish yours</Link>{" "}
-          by adding the topic streambim-widget.
-        </p>
+      <div className="hero">
+        <div className="intro">
+          <p className="kicker">Open source · powered by GitHub</p>
+          <h1>Widgets for StreamBIM, built by the community.</h1>
+          <p className="lead">
+            Every widget lives in its own GitHub repo. Find one, download the code, or{" "}
+            <Link href="/publish">publish yours</Link> by adding a single topic.
+          </p>
+        </div>
       </div>
 
       <div className="controls">
@@ -170,14 +167,6 @@ export function Browse() {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className="chip"
-          aria-pressed={filters.url}
-          onClick={() => update({ ...filters, url: !filters.url })}
-        >
-          Has Widget URL
-        </button>
         <label className="sort">
           <span className="sr-only">Sort</span>
           <select
@@ -232,21 +221,10 @@ export function Browse() {
 
       <section className="install" aria-label="How to install">
         <p className="install-label">How to install</p>
-        <ol>
-          <li>
-            <span className="step-no">1</span>
-            <span>Copy Widget URL</span>
-          </li>
-          <li className="install-arrow" aria-hidden="true">
-            →
-          </li>
-          <li>
-            <span className="step-no">2</span>
-            <span>
-              Send to <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a> for allowlisting
-            </span>
-          </li>
-        </ol>
+        <p>
+          Download the code from GitHub, host the widget yourself, and ask{" "}
+          <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a> to allowlist the URL for your project.
+        </p>
       </section>
 
       {updated ? <p className="updated">Updated {updated}</p> : null}

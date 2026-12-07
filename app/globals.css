@@ -21,7 +21,7 @@
 
 * { box-sizing: border-box; }
 
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: clip; }
 
 body {
   min-height: 100vh;
@@ -126,26 +126,24 @@ main { flex: 1; padding: 32px 0 48px; }
   font-size: 12px;
   line-height: 1.4;
 }
-.intro {
-  position: relative;
-  max-width: 62ch;
-  isolation: isolate;
-}
-.intro::before {
+.hero { position: relative; }
+.hero::before {
   content: "";
   position: absolute;
   z-index: -1;
-  left: -40px;
-  right: -120px;
-  top: -48px;
-  height: 260px;
+  top: -80px;
+  left: 50%;
+  width: 100vw;
+  height: 340px;
+  transform: translateX(-50%);
   background-image:
-    radial-gradient(ellipse 70% 80% at 8% 0%, rgba(210, 226, 2, 0.28), transparent 62%),
-    radial-gradient(circle, rgba(10, 18, 46, 0.18) 1px, transparent 1.15px);
+    radial-gradient(ellipse 36% 70% at 22% 0%, rgba(210, 226, 2, 0.22), transparent 70%),
+    radial-gradient(circle, rgba(10, 18, 46, 0.16) 1px, transparent 1.15px);
   background-size: auto, 18px 18px;
-  mask-image: linear-gradient(to bottom, #000 15%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 18%, transparent 100%);
   pointer-events: none;
 }
+.intro { position: relative; max-width: 62ch; }
 
 h1 {
   margin: 0;
@@ -181,43 +179,10 @@ h1 {
   font-size: 12px;
   font-weight: 600;
 }
-.install ol {
-  list-style: none;
-  display: grid;
-  gap: 10px;
+.install p:last-child {
   margin: 0;
-  padding: 0;
-}
-.install li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.install .step-no {
-  display: inline-flex;
-  width: 22px;
-  height: 22px;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg);
-  font-size: 12px;
-  font-weight: 600;
-}
-.install-arrow {
-  display: none;
+  max-width: 72ch;
   color: var(--text-muted);
-}
-@media (min-width: 720px) {
-  .install ol {
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 16px;
-  }
-  .install-arrow { display: flex; }
 }
 
 .controls {
@@ -277,6 +242,7 @@ h1 {
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  align-items: stretch;
   gap: 16px;
   margin-top: 16px;
 }
@@ -294,6 +260,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  height: 100%;
   transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
 }
 .card:hover {
@@ -412,7 +379,6 @@ h1 {
 }
 .btn.icon:hover { color: var(--text); border-color: var(--border-strong); }
 .card .actions .btn { min-height: 36px; }
-.card .actions .btn.primary { flex: 1 1 100%; }
 .card .actions .btn.ghost { flex: 1 1 0; }
 .btn.quiet, .text-link, button.text-link {
   display: inline;
