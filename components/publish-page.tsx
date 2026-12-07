@@ -9,16 +9,20 @@ import { WIDGET_API_URL } from "@/lib/site";
 
 const steps = [
   {
-    title: "Public repository, no forks",
-    body: "GitHub search only lists original repositories that are public.",
+    title: "Public, not a fork, not archived",
+    body: "Private repositories, forks, and archived repositories are skipped.",
   },
   {
-    title: "Add the topic streambim-widget",
-    body: "Optional topics: streambim, ifc, bcf, ids.",
+    title: "Topic streambim-widget",
+    body: "That lists the repository under Widgets. The topic streambim, without streambim-widget, lists it under Tools.",
   },
   {
-    title: "One-sentence description and a license",
-    body: "The description is the line on the card. MIT is enough for most widgets.",
+    title: "A mention of streambim is also found",
+    body: "The name, description, or README can contain streambim. With neither topic, widget in the name or description lists it under Widgets. Names containing widget-api or nodes- list it under Tools. Everything else is a Tool.",
+  },
+  {
+    title: "Description and a license",
+    body: "Recommended. The description is the line on the card. MIT is enough. Neither is required to be listed.",
   },
   {
     title: "Host the widget yourself",
@@ -36,7 +40,10 @@ export function PublishPage() {
     <div className="stack split">
       <section>
         <h1>Publish</h1>
-        <p className="lead">Tag a public repository and it shows up here on the next refresh.</p>
+        <p className="lead">
+          A repository shows up on the next refresh when it is public, not a fork, and not archived, and either its
+          name, description, or README contains streambim, or it has the topic streambim-widget.
+        </p>
         <ol className="steps-list">
           {steps.map((step, index) => (
             <li key={step.title}>

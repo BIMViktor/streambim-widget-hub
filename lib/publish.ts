@@ -34,8 +34,7 @@ npm run dev
 \`\`\`
 
 ## In StreamBIM
-Host the files and set the repository Website field to that https URL.
-StreamBIM Support has to allowlist it before it works in a project.
+Host the files yourself. StreamBIM Support has to allowlist that URL before the widget works in a project.
 
 ## License
 MIT
