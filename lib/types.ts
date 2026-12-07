@@ -5,6 +5,7 @@ export type CatalogItem = {
   name: string;
   fullName: string;
   owner: string;
+  avatarUrl: string | null;
   description: string;
   homepage: string | null;
   url: string;
@@ -13,6 +14,7 @@ export type CatalogItem = {
   stars: number;
   pushedAt: string;
   license: string | null;
+  language: string | null;
   type: RepoType;
   isOfficial: boolean;
 };

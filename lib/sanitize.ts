@@ -35,6 +35,8 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
   const url = httpsUrl(raw.url);
   if (!name || !owner || !fullName || !url) return null;
   if (new URL(url).hostname !== "github.com") return null;
+  const avatar = httpsUrl(raw.avatarUrl);
+  const avatarUrl = avatar && new URL(avatar).hostname === "avatars.githubusercontent.com" ? avatar : null;
   const branch = cleanText(raw.defaultBranch, 250);
   const defaultBranch = branch && !branch.includes("..") && /^[A-Za-z0-9._/-]+$/.test(branch) ? branch : "main";
 
@@ -50,6 +52,7 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
     name,
     fullName,
     owner,
+    avatarUrl,
     description: cleanText(raw.description, 280),
     homepage: httpsUrl(raw.homepage),
     url,
@@ -58,6 +61,7 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
     stars,
     pushedAt: Number.isNaN(generated) ? "" : new Date(generated).toISOString(),
     license: cleanText(raw.license, 40) || null,
+    language: cleanText(raw.language, 40) || null,
     type: repoType(raw.type),
     isOfficial: raw.isOfficial === true || owner.toLowerCase() === "streambim",
   };

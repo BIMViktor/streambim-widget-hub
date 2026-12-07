@@ -15,6 +15,12 @@ function text(value, max) {
   return value.replace(CONTROL, "").trim().slice(0, max);
 }
 
+function avatarUrl(value) {
+  const url = httpsUrl(value);
+  if (!url) return null;
+  return new URL(url).hostname === "avatars.githubusercontent.com" ? url : null;
+}
+
 function httpsUrl(value) {
   const raw = text(value, 500);
   if (!raw) return null;
@@ -118,6 +124,7 @@ function toItem(repo) {
     name,
     fullName,
     owner,
+    avatarUrl: avatarUrl(repo.owner?.avatar_url),
     description,
     homepage: httpsUrl(repo.homepage),
     url,
@@ -126,6 +133,7 @@ function toItem(repo) {
     stars: Number.isFinite(repo.stargazers_count) ? Math.max(0, Math.round(repo.stargazers_count)) : 0,
     pushedAt: Number.isNaN(pushed) ? "" : new Date(pushed).toISOString(),
     license: license && license !== "NOASSERTION" ? text(license, 40) : null,
+    language: text(repo.language ?? "", 40) || null,
     type: classify(name, description, topics),
     isOfficial: owner.toLowerCase() === OFFICIAL,
   };

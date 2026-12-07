@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-07T16:39:33.687Z",
+  "generatedAt": "2026-12-07T16:49:09.770Z",
   "items": [
     {
       "id": "BIMViktor/sb-hackathon-team-4",
       "name": "sb-hackathon-team-4",
       "fullName": "BIMViktor/sb-hackathon-team-4",
       "owner": "BIMViktor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66942862?v=4",
       "description": "StreamBIM hackathon widget for team 4. Push to main updates the team Vercel URL.",
       "homepage": "https://sb-hackathon-team-4.vercel.app/",
       "url": "https://github.com/BIMViktor/sb-hackathon-team-4",
@@ -14,6 +15,7 @@
       "stars": 0,
       "pushedAt": "2026-11-06T07:35:52.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -22,6 +24,7 @@
       "name": "sb-hackathon-team-3",
       "fullName": "BIMViktor/sb-hackathon-team-3",
       "owner": "BIMViktor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66942862?v=4",
       "description": "StreamBIM hackathon widget for team 3. Push to main updates the team Vercel URL.",
       "homepage": "https://sb-hackathon-team-3.vercel.app/",
       "url": "https://github.com/BIMViktor/sb-hackathon-team-3",
@@ -30,6 +33,7 @@
       "stars": 0,
       "pushedAt": "2026-11-05T15:04:10.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -38,6 +42,7 @@
       "name": "sb-hackathon-team-1",
       "fullName": "BIMViktor/sb-hackathon-team-1",
       "owner": "BIMViktor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66942862?v=4",
       "description": "StreamBIM hackathon widget for team 1. Push to main updates the team Vercel URL.",
       "homepage": "https://sb-hackathon-team-1.vercel.app/",
       "url": "https://github.com/BIMViktor/sb-hackathon-team-1",
@@ -46,6 +51,7 @@
       "stars": 0,
       "pushedAt": "2026-11-05T14:53:29.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -54,6 +60,7 @@
       "name": "sb-hackathon-team-2",
       "fullName": "BIMViktor/sb-hackathon-team-2",
       "owner": "BIMViktor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66942862?v=4",
       "description": "StreamBIM hackathon widget for team 2. Push to main updates the team Vercel URL.",
       "homepage": "https://sb-hackathon-team-2.vercel.app/",
       "url": "https://github.com/BIMViktor/sb-hackathon-team-2",
@@ -62,6 +69,7 @@
       "stars": 0,
       "pushedAt": "2026-11-05T14:43:35.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -70,6 +78,7 @@
       "name": "sb-hackathon-team-5",
       "fullName": "BIMViktor/sb-hackathon-team-5",
       "owner": "BIMViktor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66942862?v=4",
       "description": "StreamBIM hackathon widget for team 5. Push to main updates the team Vercel URL.",
       "homepage": "https://sb-hackathon-team-5.vercel.app/",
       "url": "https://github.com/BIMViktor/sb-hackathon-team-5",
@@ -78,6 +87,7 @@
       "stars": 0,
       "pushedAt": "2026-11-05T14:36:51.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -86,6 +96,7 @@
       "name": "streambim-mitt-omrade",
       "fullName": "darvid9916/streambim-mitt-omrade",
       "owner": "darvid9916",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/157504646?v=4",
       "description": "",
       "homepage": null,
       "url": "https://github.com/darvid9916/streambim-mitt-omrade",
@@ -94,6 +105,7 @@
       "stars": 0,
       "pushedAt": "2026-12-07T15:08:30.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "tool",
       "isOfficial": false
     },
@@ -102,6 +114,7 @@
       "name": "streambim-mangdning",
       "fullName": "darvid9916/streambim-mangdning",
       "owner": "darvid9916",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/157504646?v=4",
       "description": "",
       "homepage": null,
       "url": "https://github.com/darvid9916/streambim-mangdning",
@@ -110,6 +123,7 @@
       "stars": 0,
       "pushedAt": "2026-12-03T14:21:22.000Z",
       "license": null,
+      "language": "HTML",
       "type": "tool",
       "isOfficial": false
     },
@@ -118,6 +132,7 @@
       "name": "n8n-nodes-streambim",
       "fullName": "byggstyrning/n8n-nodes-streambim",
       "owner": "byggstyrning",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/178777696?v=4",
       "description": "n8n community node for StreamBIM: projects, documents, IFC files, floors, plan placements, relink after source moves, sync, converter jobs and more",
       "homepage": null,
       "url": "https://github.com/byggstyrning/n8n-nodes-streambim",
@@ -126,6 +141,7 @@
       "stars": 0,
       "pushedAt": "2026-12-02T21:58:54.000Z",
       "license": "MIT",
+      "language": "TypeScript",
       "type": "tool",
       "isOfficial": false
     },
@@ -134,6 +150,7 @@
       "name": "streambim-widget-api",
       "fullName": "streambim/streambim-widget-api",
       "owner": "streambim",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/5413513?v=4",
       "description": "A JavaScript library for interacting with StreamBIM from within an embedded widget.",
       "homepage": null,
       "url": "https://github.com/streambim/streambim-widget-api",
@@ -142,6 +159,7 @@
       "stars": 8,
       "pushedAt": "2026-12-01T04:51:22.000Z",
       "license": "MIT",
+      "language": "HTML",
       "type": "tool",
       "isOfficial": true
     },
@@ -150,6 +168,7 @@
       "name": "streambim-dorrwidget",
       "fullName": "Tamarin-The-Emperor/streambim-dorrwidget",
       "owner": "Tamarin-The-Emperor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/358254125?v=4",
       "description": "",
       "homepage": null,
       "url": "https://github.com/Tamarin-The-Emperor/streambim-dorrwidget",
@@ -158,6 +177,7 @@
       "stars": 0,
       "pushedAt": "2026-11-20T14:09:11.000Z",
       "license": "MIT",
+      "language": "HTML",
       "type": "widget",
       "isOfficial": false
     },
@@ -166,6 +186,7 @@
       "name": "streambim-dwg-widget",
       "fullName": "terjefjeldberg/streambim-dwg-widget",
       "owner": "terjefjeldberg",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/200948777?v=4",
       "description": "Open-source 2D DWG overlay widget for the active StreamBIM project",
       "homepage": null,
       "url": "https://github.com/terjefjeldberg/streambim-dwg-widget",
@@ -174,6 +195,7 @@
       "stars": 0,
       "pushedAt": "2026-11-10T13:35:51.000Z",
       "license": "GPL-3.0",
+      "language": "TypeScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -182,6 +204,7 @@
       "name": "idswidget",
       "fullName": "byggstyrning/idswidget",
       "owner": "byggstyrning",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/178777696?v=4",
       "description": "IDS Widget is a tool for validating IFC Models agains Information Delivery Specifications (IDS) in StreamBIM inside a Widget.",
       "homepage": null,
       "url": "https://github.com/byggstyrning/idswidget",
@@ -190,6 +213,7 @@
       "stars": 5,
       "pushedAt": "2026-11-09T09:16:08.000Z",
       "license": "MIT",
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -198,6 +222,7 @@
       "name": "viewerStream",
       "fullName": "ArifYakupogullari/viewerStream",
       "owner": "ArifYakupogullari",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/45281923?v=4",
       "description": "Gaussian Splatting Widget for StreamBIM",
       "homepage": null,
       "url": "https://github.com/ArifYakupogullari/viewerStream",
@@ -206,6 +231,7 @@
       "stars": 1,
       "pushedAt": "2026-10-27T15:47:05.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -214,6 +240,7 @@
       "name": "streambim-widgets",
       "fullName": "kasterna/streambim-widgets",
       "owner": "kasterna",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/170981407?v=4",
       "description": "Nyttige tillegg i Streambim",
       "homepage": null,
       "url": "https://github.com/kasterna/streambim-widgets",
@@ -222,6 +249,7 @@
       "stars": 0,
       "pushedAt": "2026-10-23T21:22:29.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -230,6 +258,7 @@
       "name": "Resona-PI-widget-1.0",
       "fullName": "Jannelangharet/Resona-PI-widget-1.0",
       "owner": "Jannelangharet",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/156545647?v=4",
       "description": "Resona PI widget 1.0 — projektoberoende lägenhetsstatistik och LBTA från StreamBIM, utan Power BI.",
       "homepage": null,
       "url": "https://github.com/Jannelangharet/Resona-PI-widget-1.0",
@@ -238,6 +267,7 @@
       "stars": 0,
       "pushedAt": "2026-08-27T11:53:00.000Z",
       "license": null,
+      "language": "TypeScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -246,6 +276,7 @@
       "name": "StreamBIM-ArcGIS",
       "fullName": "jornkri/StreamBIM-ArcGIS",
       "owner": "jornkri",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/8980888?v=4",
       "description": "",
       "homepage": null,
       "url": "https://github.com/jornkri/StreamBIM-ArcGIS",
@@ -254,6 +285,7 @@
       "stars": 0,
       "pushedAt": "2026-06-19T07:35:30.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "tool",
       "isOfficial": false
     },
@@ -262,6 +294,7 @@
       "name": "IDS-SVV-widget",
       "fullName": "terjefjeldberg/IDS-SVV-widget",
       "owner": "terjefjeldberg",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/200948777?v=4",
       "description": "StreamBIM widget for IDS validation and BCF creation for Statens vegvesen",
       "homepage": null,
       "url": "https://github.com/terjefjeldberg/IDS-SVV-widget",
@@ -270,6 +303,7 @@
       "stars": 0,
       "pushedAt": "2026-04-20T08:15:47.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "widget",
       "isOfficial": false
     },
@@ -278,6 +312,7 @@
       "name": "WMS",
       "fullName": "terjefjeldberg/WMS",
       "owner": "terjefjeldberg",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/200948777?v=4",
       "description": "wms testing in StreamBIM",
       "homepage": null,
       "url": "https://github.com/terjefjeldberg/WMS",
@@ -286,6 +321,7 @@
       "stars": 0,
       "pushedAt": "2025-05-19T11:21:09.000Z",
       "license": null,
+      "language": "JavaScript",
       "type": "tool",
       "isOfficial": false
     }
