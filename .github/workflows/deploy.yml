@@ -1,20 +1,12 @@
-name: Deploy Widget Hub
+name: Build Widget Hub
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "*/30 * * * *"
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
+# Production is Cloudflare Pages at https://streambim-widgets.pages.dev/.
+# Do not set NEXT_PUBLIC_BASE_PATH. The site is served from the domain root.
 
 jobs:
   build:
@@ -38,22 +30,4 @@ jobs:
         run: node scripts/fetch-catalog.mjs
 
       - name: Build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /streambim-widget-hub
         run: npm run build
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: out
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v5

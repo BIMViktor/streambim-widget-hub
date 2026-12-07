@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const CSP = [
   "default-src 'self'",
@@ -13,7 +13,7 @@ const CSP = [
 ].join("; ");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_ORIGIN),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
