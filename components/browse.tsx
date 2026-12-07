@@ -65,6 +65,7 @@ export function Browse() {
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [items, setItems] = useState<CatalogItem[] | null>(null);
   const [generatedAt, setGeneratedAt] = useState("");
+  const [installOpen, setInstallOpen] = useState(false);
 
   useEffect(() => {
     const applyUrl = () => setFilters(readFilters(new URLSearchParams(window.location.search)));
@@ -219,12 +220,29 @@ export function Browse() {
         </div>
       )}
 
-      <section className="install" aria-label="How to install">
-        <p className="install-label">How to install</p>
-        <p>
-          Download the code from GitHub, host the widget yourself, and ask{" "}
-          <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a> to allowlist the URL for your project.
-        </p>
+      <section className={installOpen ? "install open" : "install"}>
+        <button
+          type="button"
+          className="install-toggle"
+          aria-expanded={installOpen}
+          onClick={() => setInstallOpen((open) => !open)}
+        >
+          <span>How to install</span>
+          <svg className="chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none">
+            <path d="M4 6.5 8 10.5 12 6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <div className="install-panel" aria-hidden={!installOpen}>
+          <div>
+            <ol>
+              <li>Download the code from GitHub.</li>
+              <li>Host the widget yourself.</li>
+              <li>
+                Ask <a href={`mailto:${SUPPORT_EMAIL}`}>StreamBIM Support</a> to allowlist the URL for your project.
+              </li>
+            </ol>
+          </div>
+        </div>
       </section>
 
       {updated ? <p className="updated">Updated {updated}</p> : null}
