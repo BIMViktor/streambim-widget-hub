@@ -1,4 +1,11 @@
-export const SITE_URL = "https://streambim-widgets.js.org";
+export const SITE_ORIGIN = "https://bimviktor.github.io";
+
+export const SITE_URL = `${SITE_ORIGIN}/streambim-widget-hub`;
+
+export function absoluteUrl(pathname: string): string {
+  const path = pathname.startsWith("/") ? pathname : `/${pathname}`;
+  return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+}
 
 export const SITE_NAME = "StreamBIM Widget Hub";
 

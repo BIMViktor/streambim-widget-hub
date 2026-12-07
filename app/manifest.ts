@@ -8,8 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: "Widget Hub",
-    description:
-      "Open-source JavaScript widgets for the StreamBIM API. Read the source, fork a repository, and follow the API and safety guides.",
+    description: "Public StreamBIM widgets and tools from GitHub.",
     start_url: withBase("/"),
     display: "standalone",
     background_color: "#fafafa",

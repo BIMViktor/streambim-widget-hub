@@ -38,6 +38,8 @@ jobs:
         run: node scripts/fetch-catalog.mjs
 
       - name: Build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /streambim-widget-hub
         run: npm run build
 
       - name: Upload artifact

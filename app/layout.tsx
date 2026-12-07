@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, SITE_ORIGIN } from "@/lib/site";
 
 const CSP = [
   "default-src 'self'",
@@ -13,21 +13,19 @@ const CSP = [
 ].join("; ");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: SITE_NAME,
     template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "Open-source JavaScript widgets for the StreamBIM API. Read the source, fork a repository, and follow the API and safety guides.",
+  description: "Public StreamBIM widgets and tools from GitHub.",
   applicationName: SITE_NAME,
   openGraph: {
     siteName: SITE_NAME,
     type: "website",
-    url: "/",
+    url: absoluteUrl("/"),
     title: SITE_NAME,
-    description:
-      "Open-source JavaScript widgets for the StreamBIM API. Read the source, fork a repository, and follow the API and safety guides.",
+    description: "Public StreamBIM widgets and tools from GitHub.",
   },
   twitter: { card: "summary_large_image" },
 };

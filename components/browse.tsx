@@ -4,9 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { WidgetCard } from "@/components/widget-card";
 import { loadCatalog } from "@/lib/catalog";
-import { ExternalLink } from "@/lib/links";
 import { relativeTime } from "@/lib/relative-time";
-import { DISCLAIMER, SUPPORT_EMAIL, WIDGET_API_URL } from "@/lib/site";
+import { DISCLAIMER, SUPPORT_EMAIL } from "@/lib/site";
 import type { CatalogItem, RepoType } from "@/lib/types";
 
 type TypeFilter = "all" | RepoType;
@@ -148,16 +147,7 @@ export function Browse() {
   return (
     <div>
       <h1>Browse</h1>
-      <p className="lead">
-        Open-source JavaScript for the StreamBIM widget API. Each card links to a public repository you can read and
-        fork. The page runs sandboxed and talks to the host through postMessage.
-      </p>
-      <p className="lead">
-        Start from <ExternalLink href={WIDGET_API_URL}>streambim-widget-api</ExternalLink>. The{" "}
-        <Link href="/publish">publish guide</Link> includes a README boilerplate, and the{" "}
-        <Link href="/safety">safety guide</Link> covers makeApiRequest, allowedOrigins, and how the page should call
-        the API.
-      </p>
+      <p className="lead">Public StreamBIM widgets and tools from GitHub.</p>
       <p className="disclaimer">{DISCLAIMER}</p>
 
       <details className="install">

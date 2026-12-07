@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { SafetyPage } from "@/components/safety-page";
 import { SiteShell } from "@/components/site-shell";
-import { SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Safety guide",
   description: "Safety rules for a StreamBIM widget before its repository is public.",
-  alternates: { canonical: "/safety/" },
-  openGraph: { siteName: SITE_NAME, url: "/safety/", title: "Safety guide" },
+  alternates: { canonical: absoluteUrl("/safety/") },
+  openGraph: { siteName: SITE_NAME, url: absoluteUrl("/safety/"), title: "Safety guide" },
 };
 
 export default function Page() {
