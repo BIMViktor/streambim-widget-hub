@@ -5,6 +5,7 @@ import { DISCLAIMER, GITHUB_TOPIC_URL } from "@/lib/site";
 const links = [
   { href: "/", id: "browse", label: "Browse" },
   { href: "/publish", id: "publish", label: "Publish" },
+  { href: "/safety", id: "safety", label: "Safety" },
 ] as const;
 
 export function SiteShell({

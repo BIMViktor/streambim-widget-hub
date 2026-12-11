@@ -8,7 +8,7 @@ export function absoluteUrl(pathname: string): string {
 export const SITE_NAME = "StreamBIM Widget Hub";
 
 export const DISCLAIMER =
-  "Community project, not an official StreamBIM product. Widgets are shared openly via GitHub, without product liability or support from StreamBIM.";
+  "Community tools shared on GitHub and supported by their authors where available. Rendra provides no official support for these tools.";
 
 export const SUPPORT_EMAIL = "support@rendra.io";
 

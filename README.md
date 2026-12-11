@@ -2,7 +2,7 @@
 
 Live site: https://streambim-widgets.pages.dev/
 
-Public catalog of GitHub repositories that mention StreamBIM. The page does not call the GitHub API. `scripts/fetch-catalog.mjs` writes `public/catalog.json` at build time. A repository with the topic `streambim-widget` is listed as a widget.
+Public catalog of opted-in StreamBIM community tools. Add the GitHub topic `streambim-widget` to an eligible public repository to list it. Forks and archived repositories are excluded. The browser reads `public/catalog.json`, which the refresh script generates from GitHub search and public owner profiles. Profile lookups are cached per login for up to 12 hours when the cache directory is retained.
 
 ## Local
 
@@ -28,4 +28,4 @@ Create a Pages project, not a Worker. The Worker form deploys to `streambim-widg
 
 Leave `NEXT_PUBLIC_BASE_PATH` unset. `public/_headers` is copied into `out` and sets security and cache headers.
 
-A scheduled GitHub Action refreshes `public/catalog.json` every 30 minutes when the list changes, and that push rebuilds the site. A repository shows up when its name, description, or README mentions StreamBIM, or when it has the topic `streambim-widget`.
+A scheduled GitHub Action refreshes `public/catalog.json` every 30 minutes when the list changes, and that push rebuilds the site.

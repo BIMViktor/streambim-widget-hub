@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <SiteShell>
+    <SiteShell active="safety">
       <SafetyPage />
     </SiteShell>
   );

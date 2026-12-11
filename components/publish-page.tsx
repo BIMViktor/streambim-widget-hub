@@ -13,12 +13,12 @@ const steps = [
     body: "Private repositories, forks, and archived repositories are skipped.",
   },
   {
-    title: "Topic streambim-widget",
-    body: "That lists the repository under Widgets. The topic streambim, without streambim-widget, lists it under Tools.",
+    title: "Add the topic streambim-widget",
+    body: "In your repository’s About settings on GitHub, add and save the topic. This opts your widget into the catalog.",
   },
   {
-    title: "A mention of streambim is also found",
-    body: "The name, description, or README can contain streambim. With neither topic, widget in the name or description lists it under Widgets. Names containing widget-api or nodes- list it under Tools. Everything else is a Tool.",
+    title: "No customer code or customer data",
+    body: "A public repository can be read by anyone. Customer-specific functions and customer data do not belong there.",
   },
   {
     title: "Description and a license",
@@ -41,8 +41,7 @@ export function PublishPage() {
       <section>
         <h1>Publish</h1>
         <p className="lead">
-          A repository shows up on the next refresh when it is public, not a fork, and not archived, and either its
-          name, description, or README contains streambim, or it has the topic streambim-widget.
+          Add <code>streambim-widget</code> as a topic on your public GitHub repository to approve listing it in the community catalog. Eligible repositories appear after the catalog refreshes.
         </p>
         <ol className="steps-list">
           {steps.map((step, index) => (
@@ -57,6 +56,9 @@ export function PublishPage() {
         </ol>
         <p className="callout">Use a descriptive repository name, for example streambim-widget-room-schedule.</p>
         <p className="callout">A widget must be allowlisted by StreamBIM Support before it works in a project.</p>
+        <p className="callout">
+          Every card links to its author’s GitHub profile. Add a public email or a website, including a LinkedIn URL in the website field, to show it automatically as a contact option.
+        </p>
         <p className="lead">
           Start from <ExternalLink href={WIDGET_API_URL}>streambim-widget-api</ExternalLink>. Read the{" "}
           <Link href="/safety">safety guide</Link> before the repository is public.

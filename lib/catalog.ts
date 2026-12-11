@@ -2,7 +2,7 @@ import { withBase } from "@/lib/base-path";
 import { sanitizeCatalog } from "@/lib/sanitize";
 import type { CatalogFile } from "@/lib/types";
 
-const STORAGE_KEY = "streambim-widget-hub:catalog:v4";
+const STORAGE_KEY = "streambim-widget-hub:catalog:v6";
 const FRESH_MS = 15 * 60 * 1000;
 
 const EMPTY: CatalogFile = { generatedAt: "", items: [] };
@@ -20,7 +20,7 @@ function readStored(): Stored | null {
     const parsed = JSON.parse(raw) as { savedAt?: unknown; catalog?: unknown };
     const catalog = sanitizeCatalog(parsed.catalog);
     const savedAt = typeof parsed.savedAt === "number" && Number.isFinite(parsed.savedAt) ? parsed.savedAt : 0;
-    if (catalog.items.length === 0) return null;
+    if (!catalog.generatedAt) return null;
     return { savedAt, catalog };
   } catch {
     return null;
@@ -44,7 +44,7 @@ export async function loadCatalog(): Promise<CatalogFile> {
     const response = await fetch(withBase("/catalog.json"), { cache: "no-cache" });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const catalog = sanitizeCatalog(await response.json());
-    if (catalog.items.length === 0) return stored?.catalog ?? EMPTY;
+    if (!catalog.generatedAt) throw new Error("Missing catalog timestamp");
     writeStored(catalog);
     return catalog;
   } catch {

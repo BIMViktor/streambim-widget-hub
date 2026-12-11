@@ -26,6 +26,18 @@ function repoType(value: unknown): RepoType {
   return value === "tool" ? "tool" : "widget";
 }
 
+function publicEmail(value: unknown): string | null {
+  const email = cleanText(value, 80);
+  if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) return null;
+  return email;
+}
+
+function twitterName(value: unknown): string | null {
+  const name = cleanText(value, 15);
+  if (!/^[A-Za-z0-9_]{1,15}$/.test(name)) return null;
+  return name;
+}
+
 export function sanitizeItem(value: unknown): CatalogItem | null {
   if (!value || typeof value !== "object") return null;
   const raw = value as Record<string, unknown>;
@@ -33,16 +45,20 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
   const owner = cleanText(raw.owner, 39);
   const fullName = cleanText(raw.fullName, 140);
   const url = httpsUrl(raw.url);
-  if (!name || !owner || !fullName || !url) return null;
+  if (!name || !/^[a-z0-9][a-z0-9-]*$/i.test(owner) || !fullName || !url) return null;
   if (new URL(url).hostname !== "github.com") return null;
+  const githubProfile = `https://github.com/${owner}`;
+  const profile = httpsUrl(raw.profileUrl);
+  const profileUrl = profile?.replace(/\/$/, "").toLowerCase() === githubProfile.toLowerCase() ? profile : githubProfile;
   const avatar = httpsUrl(raw.avatarUrl);
   const avatarUrl = avatar && new URL(avatar).hostname === "avatars.githubusercontent.com" ? avatar : null;
   const branch = cleanText(raw.defaultBranch, 250);
   const defaultBranch = branch && !branch.includes("..") && /^[A-Za-z0-9._/-]+$/.test(branch) ? branch : "main";
 
   const topics = Array.isArray(raw.topics)
-    ? raw.topics.map((topic) => cleanText(topic, 32).toLowerCase()).filter(Boolean).slice(0, 12)
+    ? raw.topics.map((topic) => cleanText(topic, 32).toLowerCase()).filter(Boolean)
     : [];
+  if (!topics.includes("streambim-widget")) return null;
   const stars = typeof raw.stars === "number" && Number.isFinite(raw.stars) ? Math.max(0, Math.round(raw.stars)) : 0;
   const pushedAt = cleanText(raw.pushedAt, 40);
   const generated = Date.parse(pushedAt);
@@ -52,6 +68,7 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
     name,
     fullName,
     owner,
+    profileUrl,
     avatarUrl,
     description: cleanText(raw.description, 280),
     homepage: httpsUrl(raw.homepage),
@@ -62,6 +79,9 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
     pushedAt: Number.isNaN(generated) ? "" : new Date(generated).toISOString(),
     license: cleanText(raw.license, 40) || null,
     language: cleanText(raw.language, 40) || null,
+    email: publicEmail(raw.email),
+    website: httpsUrl(raw.website),
+    twitter: twitterName(raw.twitter),
     type: repoType(raw.type),
     isOfficial: raw.isOfficial === true || owner.toLowerCase() === "streambim",
   };

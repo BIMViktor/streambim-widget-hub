@@ -132,8 +132,9 @@ export function Browse() {
           <h1>Widgets for StreamBIM, built by the community.</h1>
           <p className="lead">
             Every widget lives in its own GitHub repo. Find one, download the code, or{" "}
-            <Link href="/publish">publish yours</Link> by adding a single topic.
+            <Link href="/publish">publish yours</Link> by adding the topic <code>streambim-widget</code>.
           </p>
+          <p>Rendra provides no official support for these community tools.</p>
         </div>
       </div>
 
@@ -246,6 +247,17 @@ export function Browse() {
       </section>
 
       {updated ? <p className="updated">Updated {updated}</p> : null}
+
+      <aside className="safety-banner" aria-label="Safety">
+        <p className="safety-label">Before you use or publish</p>
+        <ul>
+          <li>No API keys, tokens, or customer data in the code.</li>
+          <li>Review AI-generated code before you publish it and check third-party code before use.</li>
+          <li>Widgets using the StreamBIM API as you inherit your permissions.</li>
+          <li>Test widgets away from live customer projects.</li>
+        </ul>
+        <Link href="/safety">Read full vibe-coding & security guidelines →</Link>
+      </aside>
     </div>
   );
 }
