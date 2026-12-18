@@ -1,4 +1,29 @@
 {
-  "generatedAt": "2026-12-18T08:44:21.350Z",
-  "items": []
+  "generatedAt": "2026-12-18T14:17:53.538Z",
+  "items": [
+    {
+      "id": "BIMViktor/streambim-widget-ifc-structure",
+      "name": "streambim-widget-ifc-structure",
+      "fullName": "BIMViktor/streambim-widget-ifc-structure",
+      "owner": "BIMViktor",
+      "profileUrl": "https://github.com/BIMViktor",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/66942862?v=4",
+      "description": "IFC Structure for StreamBIM: browse the IFC spatial tree and highlight elements in the viewer.",
+      "homepage": "https://ifc-structure.vercel.app/",
+      "url": "https://github.com/BIMViktor/streambim-widget-ifc-structure",
+      "defaultBranch": "main",
+      "topics": [
+        "streambim-widget"
+      ],
+      "stars": 0,
+      "pushedAt": "2026-12-18T14:16:58.000Z",
+      "license": null,
+      "language": "TypeScript",
+      "type": "widget",
+      "isOfficial": false,
+      "email": null,
+      "website": "https://www.linkedin.com/in/viktor-%C3%B6sterdahl-221250aa",
+      "twitter": null
+    }
+  ]
 }
