@@ -2,7 +2,7 @@ import { withBase } from "@/lib/base-path";
 import { sanitizeCatalog } from "@/lib/sanitize";
 import type { CatalogFile } from "@/lib/types";
 
-const STORAGE_KEY = "streambim-widget-hub:catalog:v6";
+const STORAGE_KEY = "streambim-widget-hub:catalog:v7";
 const FRESH_MS = 15 * 60 * 1000;
 
 const EMPTY: CatalogFile = { generatedAt: "", items: [] };

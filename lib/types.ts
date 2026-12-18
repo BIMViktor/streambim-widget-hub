@@ -20,6 +20,7 @@ export type CatalogItem = {
   website: string | null;
   twitter: string | null;
   type: RepoType;
+  listing: "tagged" | "featured" | "untagged";
   isOfficial: boolean;
 };
 

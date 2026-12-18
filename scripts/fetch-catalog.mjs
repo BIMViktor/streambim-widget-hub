@@ -1,7 +1,12 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
-const QUERY = "topic:streambim-widget is:public fork:false archived:false";
+const QUERIES = [
+  "topic:streambim-widget is:public fork:false archived:false",
+  "topic:streambim-tool is:public fork:false archived:false",
+  "streambim in:name,description,readme is:public fork:false archived:false",
+];
+const FEATURED = new Set(["streambim/streambim-widget-api"]);
 const SKIP = new Set(["bimviktor/streambim-widget-hub"]);
 const OUT = path.join(process.cwd(), "public", "catalog.json");
 const OWNER_CACHE = path.join(process.cwd(), "scripts", ".cache", "owners.json");
@@ -32,10 +37,12 @@ function httpsUrl(value) {
   }
 }
 
-function classify(name, description) {
+function classify(name, description, topics) {
+  if (topics.includes("streambim-tool")) return "tool";
   const slug = name.toLowerCase();
   const body = description.toLowerCase();
   if (slug.includes("widget-api") || slug.includes("nodes-")) return "tool";
+  if (topics.includes("streambim-widget")) return "widget";
   if (slug.includes("widget") || /\bwidgets?\b/.test(body)) return "widget";
   return "tool";
 }
@@ -124,9 +131,9 @@ async function github(url, token, label) {
   throw new Error(`${label} failed.`);
 }
 
-async function searchPage(page, token) {
+async function searchPage(query, page, token) {
   const url = new URL("https://api.github.com/search/repositories");
-  url.searchParams.set("q", QUERY);
+  url.searchParams.set("q", query);
   url.searchParams.set("sort", "updated");
   url.searchParams.set("order", "desc");
   url.searchParams.set("per_page", "100");
@@ -176,7 +183,8 @@ function toItem(repo) {
   const url = httpsUrl(repo.html_url);
   if (!name || !/^[a-z0-9][a-z0-9-]*$/i.test(owner) || !fullName || !url || new URL(url).hostname !== "github.com") return null;
   if (SKIP.has(fullName.toLowerCase())) return null;
-  if (!topics.includes("streambim-widget")) return null;
+  const listing = topics.includes("streambim-widget") || topics.includes("streambim-tool")
+    ? "tagged" : FEATURED.has(fullName.toLowerCase()) ? "featured" : "untagged";
   const description = text(repo.description ?? "", 280);
   const license = repo.license?.spdx_id;
   const pushed = Date.parse(repo.pushed_at);
@@ -196,7 +204,8 @@ function toItem(repo) {
     pushedAt: Number.isNaN(pushed) ? "" : new Date(pushed).toISOString(),
     license: license && license !== "NOASSERTION" ? text(license, 40) : null,
     language: text(repo.language ?? "", 40) || null,
-    type: classify(name, description),
+    type: classify(name, description, topics),
+    listing,
     isOfficial: owner.toLowerCase() === OFFICIAL,
   };
 }
@@ -206,21 +215,29 @@ if (!token) console.warn("GITHUB_TOKEN is not set. Using the unauthenticated sea
 
 const items = [];
 const seen = new Set();
-let total = Number.POSITIVE_INFINITY;
-
-for (let page = 1; page <= 10 && items.length < total; page += 1) {
-  const data = await searchPage(page, token);
+for (const query of QUERIES) {
+for (let page = 1; page <= 10; page += 1) {
+  const data = await searchPage(query, page, token);
   if (!data) throw new Error("GitHub search failed.");
-  total = Number(data.total_count) || 0;
+  if (data.incomplete_results) throw new Error("GitHub returned incomplete search results; retaining the previous catalog.");
   const batch = Array.isArray(data.items) ? data.items : [];
   if (batch.length === 0) break;
   for (const repo of batch) {
     const item = toItem(repo);
-    if (!item || seen.has(item.id)) continue;
-    seen.add(item.id);
+    if (!item || seen.has(item.id.toLowerCase())) continue;
+    seen.add(item.id.toLowerCase());
     items.push(item);
   }
   if (batch.length < 100) break;
+}
+}
+
+// Keep the official developer library visible in Tools without requiring a widget topic.
+for (const fullName of FEATURED) {
+  if (seen.has(fullName)) continue;
+  const repo = await github(`https://api.github.com/repos/${fullName}`, token, fullName);
+  const item = toItem(repo);
+  if (item) { seen.add(item.id.toLowerCase()); items.push(item); }
 }
 
 const ownerCache = await readOwnerCache();

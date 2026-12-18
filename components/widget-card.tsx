@@ -99,12 +99,13 @@ export function WidgetCard({ item }: { item: CatalogItem }) {
             ) : null}
           </div>
         </div>
-        <span className="badge">{item.type === "widget" ? "Widget" : "Tool"}</span>
+        <span className="badge">{item.listing === "untagged" ? "Untagged" : item.type === "widget" ? "Widget" : "Tool"}</span>
       </div>
       <h2>
         <ExternalLink href={item.url}>{item.name}</ExternalLink>
       </h2>
       <p className="desc">{item.description || "No description."}</p>
+      {item.listing === "untagged" ? <p className="note">Not submitted to the directory by its author.</p> : null}
       <p className="meta">
         <span className="stars">
           <StarIcon />
@@ -116,9 +117,9 @@ export function WidgetCard({ item }: { item: CatalogItem }) {
         ))}
       </p>
       <div className="actions">
-        <ExternalLink href={zipUrl(item)} className="btn ghost">
+        {item.listing !== "untagged" ? <ExternalLink href={zipUrl(item)} className="btn ghost">
           Download .zip
-        </ExternalLink>
+        </ExternalLink> : null}
         <ExternalLink href={item.url} className="btn ghost">
           GitHub ↗
         </ExternalLink>

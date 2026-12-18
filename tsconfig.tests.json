@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "noEmit": false,
+    "incremental": false,
+    "rootDir": "lib",
+    "outDir": ".test-build"
+  },
+  "include": ["lib/types.ts", "lib/sanitize.ts", "lib/catalog-filters.ts"],
+  "exclude": ["node_modules"]
+}

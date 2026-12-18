@@ -6,51 +6,18 @@ import { WidgetCard } from "@/components/widget-card";
 import { loadCatalog } from "@/lib/catalog";
 import { relativeTime } from "@/lib/relative-time";
 import { SUPPORT_EMAIL } from "@/lib/site";
-import type { CatalogItem, RepoType } from "@/lib/types";
-
-type TypeFilter = "all" | RepoType;
-type SortKey = "stars" | "updated" | "name";
-
-type Filters = {
-  q: string;
-  type: TypeFilter;
-  sort: SortKey;
-};
-
-const DEFAULT_FILTERS: Filters = {
-  q: "",
-  type: "all",
-  sort: "stars",
-};
-
-function readFilters(params: URLSearchParams): Filters {
-  const type = params.get("type");
-  const sort = params.get("sort");
-  return {
-    q: params.get("q") ?? "",
-    type: type === "widget" || type === "tool" ? type : "all",
-    sort: sort === "updated" || sort === "name" ? sort : "stars",
-  };
-}
+import type { CatalogItem } from "@/lib/types";
+import { DEFAULT_FILTERS, matches, readFilters, type Filters, type SortKey } from "@/lib/catalog-filters";
 
 function writeFilters(filters: Filters) {
   const params = new URLSearchParams();
   if (filters.q) params.set("q", filters.q);
-  if (filters.type !== "all") params.set("type", filters.type);
+  if (filters.type !== "widget") params.set("type", filters.type);
+  if (filters.includeUntagged) params.set("untagged", "1");
   if (filters.sort !== "stars") params.set("sort", filters.sort);
   const query = params.toString();
   const next = query ? `${window.location.pathname}?${query}` : window.location.pathname;
   window.history.replaceState(null, "", next);
-}
-
-function matches(item: CatalogItem, filters: Filters): boolean {
-  if (filters.type !== "all" && item.type !== filters.type) return false;
-  const query = filters.q.trim().toLowerCase();
-  if (!query) return true;
-  return [item.name, item.owner, item.fullName, item.description, item.type, ...item.topics]
-    .join("\n")
-    .toLowerCase()
-    .includes(query);
 }
 
 function compare(a: CatalogItem, b: CatalogItem, sort: SortKey): number {
@@ -114,13 +81,13 @@ export function Browse() {
   }, [items, filters]);
 
   const counts = useMemo(() => {
-    const list = items ?? [];
+    const list = (items ?? []).filter((item) => filters.includeUntagged || item.listing !== "untagged");
     return {
       all: list.length,
       widget: list.filter((item) => item.type === "widget").length,
       tool: list.filter((item) => item.type === "tool").length,
     };
-  }, [items]);
+  }, [items, filters.includeUntagged]);
 
   const updated = relativeTime(generatedAt);
 
@@ -152,9 +119,9 @@ export function Browse() {
         <div className="pills" role="tablist" aria-label="Type">
           {(
             [
-              ["all", "All", counts.all],
               ["widget", "Widgets", counts.widget],
               ["tool", "Tools", counts.tool],
+              ["all", "All", counts.all],
             ] as const
           ).map(([id, label, count]) => (
             <button
@@ -187,6 +154,15 @@ export function Browse() {
         </label>
         </div>
       </div>
+      <div className="discovery-filter">
+        <label>
+          <input type="checkbox" checked={filters.includeUntagged}
+            onChange={(event) => update({ ...filters, includeUntagged: event.target.checked })}
+            aria-describedby="untagged-help" />
+          Include untagged projects
+        </label>
+        <p id="untagged-help">May include demos, work in progress and projects not submitted to the directory.</p>
+      </div>
       <p className="count">{items ? `${visible.length} ${visible.length === 1 ? "result" : "results"}` : "\u00a0"}</p>
 
       {items === null ? (
@@ -199,14 +175,22 @@ export function Browse() {
         <div className="empty">
           {items.length === 0 ? (
             <>
-              <p>No widgets yet. Be the first to publish one.</p>
+              <p>No projects yet. Be the first to publish one.</p>
               <Link className="btn primary" href="/publish">
                 Publish
               </Link>
             </>
           ) : (
             <>
-              <p>No widgets match. Clear filters.</p>
+              <p>{!filters.q && filters.type === "widget"
+                ? "No tagged widgets yet — explore Tools or include untagged projects."
+                : "No projects match your filters."}</p>
+              {!filters.q && filters.type === "widget" ? (
+                <div className="actions">
+                  <button type="button" className="btn quiet" onClick={() => update({ ...filters, type: "tool" })}>Explore Tools</button>
+                  {!filters.includeUntagged ? <button type="button" className="btn quiet" onClick={() => update({ ...filters, type: "all", includeUntagged: true })}>Include untagged projects</button> : null}
+                </div>
+              ) : null}
               <button type="button" className="btn quiet" onClick={() => update(DEFAULT_FILTERS)}>
                 Clear filters
               </button>

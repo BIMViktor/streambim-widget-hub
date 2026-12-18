@@ -263,6 +263,11 @@ h1 {
 
 .count { margin: 8px 0 0; color: var(--text-muted); font-size: 12px; }
 
+.discovery-filter { margin-top: 16px; }
+.discovery-filter label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+.discovery-filter input { width: 16px; height: 16px; accent-color: var(--accent); }
+.discovery-filter p { margin: 4px 0 0; color: var(--text-muted); font-size: 12px; }
+
 .safety-banner {
   margin-top: 16px;
   border: 1px solid var(--border);

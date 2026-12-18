@@ -58,7 +58,9 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
   const topics = Array.isArray(raw.topics)
     ? raw.topics.map((topic) => cleanText(topic, 32).toLowerCase()).filter(Boolean)
     : [];
-  if (!topics.includes("streambim-widget")) return null;
+  const listing = topics.includes("streambim-widget") || topics.includes("streambim-tool")
+    ? "tagged"
+    : fullName.toLowerCase() === "streambim/streambim-widget-api" ? "featured" : "untagged";
   const stars = typeof raw.stars === "number" && Number.isFinite(raw.stars) ? Math.max(0, Math.round(raw.stars)) : 0;
   const pushedAt = cleanText(raw.pushedAt, 40);
   const generated = Date.parse(pushedAt);
@@ -83,6 +85,7 @@ export function sanitizeItem(value: unknown): CatalogItem | null {
     website: httpsUrl(raw.website),
     twitter: twitterName(raw.twitter),
     type: repoType(raw.type),
+    listing,
     isOfficial: raw.isOfficial === true || owner.toLowerCase() === "streambim",
   };
 }

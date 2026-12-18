@@ -4,3 +4,4 @@ out
 tsconfig.tsbuildinfo
 *.log
 scripts/.cache
+.test-build/

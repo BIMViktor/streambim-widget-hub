@@ -41,8 +41,9 @@ export function PublishPage() {
       <section>
         <h1>Publish</h1>
         <p className="lead">
-          Add <code>streambim-widget</code> as a topic on your public GitHub repository to approve listing it in the community catalog. Eligible repositories appear after the catalog refreshes.
+          Add <code>streambim-widget</code> as a topic on your public GitHub repository to list your widget, or <code>streambim-tool</code> for a developer tool. Eligible repositories appear after the catalog refreshes.
         </p>
+        <p className="callout">Other relevant public repositories can be discovered with “Include untagged projects”. They are hidden by default and are not presented as submitted widgets or tools. A topic tag does not mean a project has been reviewed for safety.</p>
         <ol className="steps-list">
           {steps.map((step, index) => (
             <li key={step.title}>
