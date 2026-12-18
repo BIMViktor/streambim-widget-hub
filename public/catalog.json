@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:21:47.686Z",
+  "generatedAt": "2026-12-18T15:44:01.904Z",
   "items": [
     {
       "id": "byggstyrning/pyByggstyrning.extension",
@@ -407,7 +407,7 @@
         "streambim-widget"
       ],
       "stars": 0,
-      "pushedAt": "2026-12-18T14:16:58.000Z",
+      "pushedAt": "2026-12-18T14:41:49.000Z",
       "license": null,
       "language": "TypeScript",
       "type": "widget",
@@ -436,7 +436,7 @@
       "type": "widget",
       "listing": "untagged",
       "isOfficial": false,
-      "email": null,
+      "email": "kasterna@me.com",
       "website": null,
       "twitter": null
     },
