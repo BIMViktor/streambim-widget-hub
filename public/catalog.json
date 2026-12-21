@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:52:10.203Z",
+  "generatedAt": "2026-12-21T17:51:36.676Z",
   "items": [
     {
       "id": "byggstyrning/pyByggstyrning.extension",
@@ -114,6 +114,29 @@
       "isOfficial": false,
       "email": null,
       "website": null,
+      "twitter": null
+    },
+    {
+      "id": "byggstyrning/Modellvisaren",
+      "name": "Modellvisaren",
+      "fullName": "byggstyrning/Modellvisaren",
+      "owner": "byggstyrning",
+      "profileUrl": "https://github.com/byggstyrning",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/178777696?v=4",
+      "description": "Windows-app som öppnar IFC-modeller och visar egenskaperna för elementet du klickar på. Fungerar helt offline.",
+      "homepage": null,
+      "url": "https://github.com/byggstyrning/Modellvisaren",
+      "defaultBranch": "main",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-21T14:18:35.000Z",
+      "license": "MIT",
+      "language": "JavaScript",
+      "type": "tool",
+      "listing": "untagged",
+      "isOfficial": false,
+      "email": null,
+      "website": "https://byggstyrning.se/",
       "twitter": null
     },
     {
@@ -301,6 +324,29 @@
       "twitter": null
     },
     {
+      "id": "Jannelangharet/streambim-document-linker",
+      "name": "streambim-document-linker",
+      "fullName": "Jannelangharet/streambim-document-linker",
+      "owner": "Jannelangharet",
+      "profileUrl": "https://github.com/Jannelangharet",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/156545647?v=4",
+      "description": "StreamBIM widget: review and link PDF documents to property values.",
+      "homepage": null,
+      "url": "https://github.com/Jannelangharet/streambim-document-linker",
+      "defaultBranch": "main",
+      "topics": [],
+      "stars": 0,
+      "pushedAt": "2026-12-21T15:19:29.000Z",
+      "license": null,
+      "language": "JavaScript",
+      "type": "widget",
+      "listing": "untagged",
+      "isOfficial": false,
+      "email": null,
+      "website": null,
+      "twitter": null
+    },
+    {
       "id": "Tamarin-The-Emperor/streambim-dorrwidget",
       "name": "streambim-dorrwidget",
       "fullName": "Tamarin-The-Emperor/streambim-dorrwidget",
@@ -453,7 +499,7 @@
       "defaultBranch": "main",
       "topics": [],
       "stars": 0,
-      "pushedAt": "2026-12-14T16:35:59.000Z",
+      "pushedAt": "2026-12-21T16:35:54.000Z",
       "license": null,
       "language": "Rust",
       "type": "tool",
