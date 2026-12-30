@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T08:39:05.026Z",
+  "generatedAt": "2026-12-30T16:57:38.886Z",
   "items": [
     {
       "id": "byggstyrning/pyByggstyrning.extension",
@@ -114,29 +114,6 @@
       "isOfficial": false,
       "email": null,
       "website": null,
-      "twitter": null
-    },
-    {
-      "id": "byggstyrning/Modellvisaren",
-      "name": "Modellvisaren",
-      "fullName": "byggstyrning/Modellvisaren",
-      "owner": "byggstyrning",
-      "profileUrl": "https://github.com/byggstyrning",
-      "avatarUrl": "https://avatars.githubusercontent.com/u/178777696?v=4",
-      "description": "Windows-app som öppnar IFC-modeller och visar egenskaperna för elementet du klickar på. Fungerar helt offline.",
-      "homepage": null,
-      "url": "https://github.com/byggstyrning/Modellvisaren",
-      "defaultBranch": "main",
-      "topics": [],
-      "stars": 0,
-      "pushedAt": "2026-12-29T08:52:04.000Z",
-      "license": "MIT",
-      "language": "JavaScript",
-      "type": "tool",
-      "listing": "untagged",
-      "isOfficial": false,
-      "email": null,
-      "website": "https://byggstyrning.se/",
       "twitter": null
     },
     {
@@ -499,7 +476,7 @@
       "defaultBranch": "main",
       "topics": [],
       "stars": 0,
-      "pushedAt": "2026-12-28T16:35:49.000Z",
+      "pushedAt": "2026-12-30T09:49:20.000Z",
       "license": null,
       "language": "Rust",
       "type": "tool",
